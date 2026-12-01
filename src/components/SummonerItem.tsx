@@ -23,6 +23,7 @@ const SummonerItem: React.FC<{summoner: SimplifiedSummoner, ccRank: number, maxG
             src={`https://ddragon.leagueoflegends.com/cdn/${ddversion}/img/profileicon/${summoner.summonerIcon}.png`}
             alt='icon'
           /><span>{summoner.summonerName}</span>
+          {summoner.alias && <span className='alias font-grey'>{summoner.alias}</span>}
         </div>
         <div className='col icon-image max-w-60'>{summoner.summonerLevel}</div>
         <div className="col col-tier min-w-300">
@@ -55,6 +56,7 @@ const SummonerItem: React.FC<{summoner: SimplifiedSummoner, ccRank: number, maxG
                 src={`https://ddragon.leagueoflegends.com/cdn/${ddversion}/img/profileicon/${summoner.summonerIcon}.png`}
                 alt='icon'
               /><span>{summoner.summonerName}</span>
+              {summoner.alias && <span className='alias font-grey'>{summoner.alias}</span>}
               </div>
               <div className="LPdiff">{LPdiff === 0 ? `` : (LPdiff > 0 ? <RiseOutlined /> : <FallOutlined />)}
                 <span>{LPdiff > 0 ? `+` : ``}{LPdiff !== 0 && LPdiff}</span>

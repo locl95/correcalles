@@ -61,6 +61,7 @@ export interface Summoner {
   summonerName: string;
   summonerTag: string;
   type: string;
+  alias?: string | null;
 }
 
 export interface SimplifiedSummoner {
@@ -70,6 +71,7 @@ export interface SimplifiedSummoner {
   summonerName: string;
   summonerTag: string;
   type: string;
+  alias?: string | null;
   LPdiff: number;
 }
 
@@ -146,6 +148,7 @@ function View() {
     summonerName: summoner.summonerName,
     summonerTag: summoner.summonerTag,
     type: summoner.type,
+    alias: summoner.alias,
     LPdiff: 0,
   })).filter((ssummoner: SimplifiedSummoner) => ssummoner.ranked), [data, type]);
 
@@ -156,6 +159,7 @@ function View() {
     summonerName: summoner.summonerName,
     summonerTag: summoner.summonerTag,
     type: summoner.type,
+    alias: summoner.alias,
     LPdiff: 0,
   })).filter((ssummoner: SimplifiedSummoner) => ssummoner.ranked), [cachedData, type]);
 

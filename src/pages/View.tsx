@@ -53,8 +53,8 @@ export interface Ranked {
 
 export interface Summoner {
   leagues: {
-    RANKED_FLEX_SR: Ranked,
-    RANKED_SOLO_5x5: Ranked
+    FLEX_Q: Ranked,
+    SOLO_Q: Ranked
   };
   summonerIcon: number;
   summonerLevel: number;
@@ -142,7 +142,7 @@ function View() {
   }, [viewId, navigate]);
 
   const simplifiedData = useMemo(() => data.map((summoner: Summoner) => ({
-    ranked: type === 'FLEX' ? summoner.leagues.RANKED_FLEX_SR : summoner.leagues.RANKED_SOLO_5x5,
+    ranked: type === 'FLEX' ? summoner.leagues.FLEX_Q : summoner.leagues.SOLO_Q,
     summonerIcon: summoner.summonerIcon,
     summonerLevel: summoner.summonerLevel,
     summonerName: summoner.summonerName,
@@ -153,7 +153,7 @@ function View() {
   })).filter((ssummoner: SimplifiedSummoner) => ssummoner.ranked), [data, type]);
 
   const simplifiedCachedData = useMemo(() => cachedData.map((summoner: Summoner) => ({
-    ranked: type === 'FLEX' ? summoner.leagues.RANKED_FLEX_SR : summoner.leagues.RANKED_SOLO_5x5,
+    ranked: type === 'FLEX' ? summoner.leagues.FLEX_Q : summoner.leagues.SOLO_Q,
     summonerIcon: summoner.summonerIcon,
     summonerLevel: summoner.summonerLevel,
     summonerName: summoner.summonerName,
